@@ -47,7 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
     verification: {
       google: googleVerification || undefined,
       other: {
-        ...(bingVerification ? { "msvalidate.01": bingVerification } : {}),
+        // ponytail: fallback hardcoded, il valore da DB ha precedenza
+        "msvalidate.01": bingVerification || "32F1F8C5FA2AAA6DC04667B9D5D86715",
       },
     },
   }
