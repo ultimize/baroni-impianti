@@ -28,6 +28,8 @@ export function WhatsAppFab() {
         rel="noopener noreferrer"
         aria-label="Contatta Baroni Impianti su WhatsApp"
         title="Scrivici su WhatsApp"
+        // ponytail: evento Clarity; senza consenso analytics window.clarity non esiste e non parte nulla
+        onClick={() => window.clarity?.("event", "whatsapp_click")}
         className="fixed bottom-6 right-6 lg:bottom-8 lg:right-8 z-40 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-colors hover:bg-[#1da851] animate-wa-pulse"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7">
