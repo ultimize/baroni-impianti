@@ -24,6 +24,7 @@ import { PostsGrid } from "@/components/public/PostsGrid"
 import { createPublicClient } from "@/lib/supabase/public-client"
 import { getRecentPosts } from "@/lib/queries/posts"
 import { organizationSchema, websiteSchema, renderJsonLd } from "@/lib/seo/json-ld"
+import { SITE_NAME, SITE_URL } from "@/lib/constants"
 
 export const revalidate = 3600
 
@@ -31,6 +32,13 @@ export const metadata: Metadata = {
   title: { absolute: "Elettricista a Sestri Levante e Chiavari | Baroni Impianti" },
   description:
     "Elettricista impiantista a Sestri Levante, Chiavari e Tigullio: impianti civili e industriali, domotica KNX, fotovoltaico, sicurezza e manutenzione. Sopralluogo gratuito.",
+  // Il canonical "./" del layout sulla home diventa "/index" (URL inesistente)
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: `${SITE_URL}/feed.xml`, title: `${SITE_NAME} — Blog` }],
+    },
+  },
 }
 
 const SERVICES = [
