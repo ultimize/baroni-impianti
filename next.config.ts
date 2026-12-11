@@ -16,7 +16,10 @@ const nextConfig: NextConfig = {
 
       // URL legacy WordPress segnalati come 404 in Search Console (dic 2026)
       { source: '/blog/:path+', destination: '/blog-per-elettricisti/:path+', permanent: true },
-      { source: '/tag/:slug/page/:n', destination: '/blog-per-elettricisti/tag/:slug', permanent: true },
+      { source: '/category/blog/:slug', destination: '/blog-per-elettricisti/categoria/:slug', permanent: true },
+      { source: '/category/:slug', destination: '/blog-per-elettricisti/categoria/:slug', permanent: true },
+      { source: '/:wp(sitemap_index|page-sitemap|post-sitemap|category-sitemap|post_tag-sitemap).xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/tag/:slug/page/:n',destination: '/blog-per-elettricisti/tag/:slug', permanent: true },
       { source: '/tag/:slug', destination: '/blog-per-elettricisti/tag/:slug', permanent: true },
       // Pagine allegato WP (/aaaa/mm/gg/articolo/allegato) -> articolo
       { source: '/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/:slug/:attachment', destination: '/:y/:m/:d/:slug', permanent: true },
