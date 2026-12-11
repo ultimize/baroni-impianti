@@ -201,5 +201,15 @@ export function serviceSchema(service: {
 }
 
 export function renderJsonLd(data: JsonLd | JsonLd[]): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c")
+  // Un array al primo livello non ha "@context": script terzi che lo leggono (errore visto in Clarity) si rompono → @graph
+  const doc = Array.isArray(data)
+    ? {
+        "@context": "https://schema.org",
+        "@graph": data.map((item) => {
+          const { "@context": _ctx, ...rest } = item as Record<string, unknown>
+          return rest
+        }),
+      }
+    : data
+  return JSON.stringify(doc).replace(/</g, "\\u003c")
 }
