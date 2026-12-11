@@ -597,7 +597,7 @@ export default async function HomePage() {
               Richiedi sopralluogo
             </Link>
             <a
-              href="tel:+390185167704"
+              href="tel:+3901851676704"
               className="inline-flex items-center justify-center bg-white/5 border border-white/20 backdrop-blur-sm text-white hover:bg-white/10 font-medium px-8 h-14 rounded-xl transition-all w-full sm:w-auto text-lg"
             >
               Chiamaci ora

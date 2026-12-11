@@ -68,7 +68,8 @@ export async function Footer() {
   const vat = settingString(settings, "company_vat", "02438410991")
   const email = settingString(settings, "company_email")
   const phoneDisplay = settingString(settings, "company_phone_display")
-  const phoneTel = settingString(settings, "company_phone_tel")
+  // ponytail: tel ricavato da company_phone; company_phone_tel in DB aveva una cifra in meno
+  const phoneTel = settingString(settings, "company_phone").replace(/\s/g, "")
   const hours = settingString(settings, "company_hours_display")
   const address = settingAddress(settings)
 

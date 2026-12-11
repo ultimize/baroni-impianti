@@ -50,7 +50,8 @@ export default async function ContattiPage() {
   const settings = await getSiteSettings()
   const address = settingAddress(settings)
   const phoneDisplay = settingString(settings, "company_phone_display")
-  const phoneTel = settingString(settings, "company_phone_tel")
+  // ponytail: tel ricavato da company_phone; company_phone_tel in DB aveva una cifra in meno
+  const phoneTel = settingString(settings, "company_phone").replace(/\s/g, "")
   const email = settingString(settings, "company_email")
   const hours = settingString(settings, "company_hours_display")
 
